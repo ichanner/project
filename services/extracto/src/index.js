@@ -1,3 +1,4 @@
+// eslint complains about the express setup order, dealing with it tomorrow
 import express from "express";
 
 import { extract } from "./extract.js";
