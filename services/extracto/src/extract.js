@@ -8,6 +8,7 @@ Rules:
 - Return a confidence score in [0, 1] for the extraction as a whole. Use lower confidence when the page does not appear to contain the expected region.
 - Skip header rows, navigation chrome, ads, and footers.`;
 
+// note: 200KB cap is generous; revisit if token cost spikes
 const HTML_HARD_CAP = 200_000;
 
 function trimHtml(html) {
