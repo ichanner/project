@@ -6,7 +6,6 @@ import json
 from typing import Any
 
 
-# TODO: revisit this when identity_key fields are partially missing — currently coerces empty parts to "" which can collide
 def identity_for(entity: dict[str, Any], identity_key: list[str]) -> str:
     """Stable identity string from configured key fields."""
     if not identity_key:
