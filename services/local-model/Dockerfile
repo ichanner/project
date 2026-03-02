@@ -1,23 +1,26 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
-# Build deps for llama-cpp-python (it compiles from source).
-RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential cmake curl ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Distilled GGUF model is mounted at runtime, not baked into the image.
-ENV LLAMA_MODEL_PATH=/models/distilled.gguf
+COPY src ./src
+
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app \
+    && chown -R app:app /app
+USER app
 
 EXPOSE 8082
 
-# Server entrypoint TBD — pending distillation pipeline output.
-CMD ["python", "-c", "print('local-model: llama.cpp service - awaiting distilled model')"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD curl -fsS http://localhost:8082/health || exit 1
+
+CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8082"]
