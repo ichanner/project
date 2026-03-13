@@ -1,8 +1,0 @@
-{
-  "title": "WebHarvest (draft)",
-  "_comment": "scratch — playing with panel layout, not provisioned yet",
-  "panels": [
-    {"title": "fetch outcomes", "type": "stat"},
-    {"title": "entities by source", "type": "timeseries"}
-  ]
-}
