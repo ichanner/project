@@ -4,7 +4,6 @@ USER_AGENT = "WebHarvest/0.1 (+https://example.com/webharvest)"
 
 
 DEFAULT_TIMEOUT = 20.0
-# TODO: retry on 429/503 with backoff; right now we just return the status to the caller
 
 
 async def fetch(url: str) -> tuple[int, str]:

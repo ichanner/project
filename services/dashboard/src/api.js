@@ -1,4 +1,3 @@
-// TODO: surface api errors in the toast component instead of throwing
 const BASE = "/api";
 
 export async function listSources() {
